@@ -215,9 +215,9 @@ const show=focus=>{
 const begin=()=>{s={v:"quiz",qs:draw(),a:[],w:s.w,k:0};show(true)};
 $("start").onclick=begin;$("again").onclick=begin;
 $("opts").onclick=e=>{const b=e.target.closest("button");if(!b)return;s.a.push(+b.dataset.i);
-  if(s.a.length===N){let w;do w=pick(W.length);while(w===s.w);s.w=w;s.k=pick(N);s.v="result"}show(true)};
+  if(s.a.length===N){let w;do w=pick(W.length);while(w===s.w);s.w=w;s.k=pick(N);s.v="result";try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"word-result/"+W[w][0],title:"Word result: "+W[w][0],event:true})}catch(e){}}show(true)};
 $("back").onclick=()=>{if(s.a.length)s.a.pop();else s.v="intro";show(true)};
-$("copy").onclick=async()=>{const w=W[s.w];try{await navigator.clipboard.writeText(`My word for 2027 is ${w[0]} (${w[1]}): ${w[2]} Discover yours: https://cherils.com/word.html`);$("copy").textContent="Copied"}catch{$("copy").textContent="Copying was blocked"}};
+$("copy").onclick=async()=>{const w=W[s.w];try{await navigator.clipboard.writeText(`My word for 2027 is ${w[0]} (${w[1]}): ${w[2]} Discover yours: https://cherils.com/word.html`);$("copy").textContent="Copied";try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"word-copied/"+w[0],title:"Word copied: "+w[0],event:true})}catch(e){}}catch{$("copy").textContent="Copying was blocked"}};
 addEventListener("resize",()=>s.v==="result"&&fit());
 document.fonts?.ready.then(()=>s.v==="result"&&fit());
 const h=window.claude?.hot;
