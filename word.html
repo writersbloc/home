@@ -100,6 +100,16 @@ section{display:grid;gap:18px;justify-items:start}
 </section>
 </div>
 </main>
+<style>footer a[aria-label]{transition:color .2s ease}footer a[aria-label]:hover{color:#B89A5E!important}</style>
+<footer style="background:#2E2428;color:#F4EEE6;border-top:1px solid #5E2A3B">
+<div style="max-width:1120px;margin:0 auto;padding:48px 32px 28px;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+<h2 style="margin:0;line-height:1.2;font-family:'Oswald',sans-serif;font-weight:400;font-size:36px;color:#F4EEE6">Get in touch</h2>
+<div style="display:flex;gap:14px"><a href="mailto:cheri.lemieux@gmail.com" aria-label="Email Cheri" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid #F4EEE6;border-radius:50%;color:#F4EEE6;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="https://www.instagram.com/cheri.spiegel.phd/" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid #F4EEE6;border-radius:50%;color:#F4EEE6;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/cherilemieuxspiegel" aria-label="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid #F4EEE6;border-radius:50%;color:#F4EEE6;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a></div>
+</div>
+<p style="max-width:none;margin:32px 0 0;padding-top:16px;border-top:1px solid #E8D9DB;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:#E8D9DB;display:flex;align-items:center;gap:12px;justify-content:space-between"><span>© 2027 Cheri Lemieux Spiegel, PhD</span><img src="images/icon.png" alt="" width="40" height="40" style="display:block;width:40px;height:40px"></p>
+</div>
+</footer>
 <script>
 {
 const $=i=>document.getElementById(i),N=5;
@@ -205,9 +215,9 @@ const show=focus=>{
 const begin=()=>{s={v:"quiz",qs:draw(),a:[],w:s.w,k:0};show(true)};
 $("start").onclick=begin;$("again").onclick=begin;
 $("opts").onclick=e=>{const b=e.target.closest("button");if(!b)return;s.a.push(+b.dataset.i);
-  if(s.a.length===N){let w;do w=pick(W.length);while(w===s.w);s.w=w;s.k=pick(N);s.v="result"}show(true)};
+  if(s.a.length===N){let w;do w=pick(W.length);while(w===s.w);s.w=w;s.k=pick(N);s.v="result";try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"word-result/"+W[w][0],title:"Word result: "+W[w][0],event:true})}catch(e){}}show(true)};
 $("back").onclick=()=>{if(s.a.length)s.a.pop();else s.v="intro";show(true)};
-$("copy").onclick=async()=>{const w=W[s.w];try{await navigator.clipboard.writeText(`My word for 2027 is ${w[0]} (${w[1]}): ${w[2]} Discover yours: https://cherils.com/word.html`);$("copy").textContent="Copied"}catch{$("copy").textContent="Copying was blocked"}};
+$("copy").onclick=async()=>{const w=W[s.w];try{await navigator.clipboard.writeText(`My word for 2027 is ${w[0]} (${w[1]}): ${w[2]} Discover yours: https://cherils.com/word.html`);$("copy").textContent="Copied";try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"word-copied/"+w[0],title:"Word copied: "+w[0],event:true})}catch(e){}}catch{$("copy").textContent="Copying was blocked"}};
 addEventListener("resize",()=>s.v==="result"&&fit());
 document.fonts?.ready.then(()=>s.v==="result"&&fit());
 const h=window.claude?.hot;
